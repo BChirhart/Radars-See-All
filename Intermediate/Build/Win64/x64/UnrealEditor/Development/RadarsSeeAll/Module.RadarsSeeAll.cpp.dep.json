@@ -1,0 +1,25 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\x64\\unrealeditor\\development\\radarsseeall\\module.radarsseeall.cpp",
+        "ProvidedModule": "",
+        "PCH": "c:\\users\\brian\\downloads\\satisfactorymodloader\\intermediate\\build\\win64\\x64\\factoryeditor\\development\\unrealed\\sharedpch.unrealed.project.valapi.valexpapi.cpp20.h.pch",
+        "Includes": [
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\x64\\unrealeditor\\development\\radarsseeall\\definitions.radarsseeall.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\unrealeditor\\inc\\radarsseeall\\uht\\radarsseeall.init.gen.cpp",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\unrealeditor\\inc\\radarsseeall\\uht\\radarsseeallgameworldmodule.gen.cpp",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\source\\radarsseeall\\public\\radarsseeallgameworldmodule.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\sml\\source\\sml\\public\\module\\gameworldmodule.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\sml\\source\\sml\\public\\module\\worldmodule.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\sml\\source\\sml\\public\\module\\modmodule.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\sml\\intermediate\\build\\win64\\unrealeditor\\inc\\sml\\uht\\modmodule.generated.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\sml\\intermediate\\build\\win64\\unrealeditor\\inc\\sml\\uht\\worldmodule.generated.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\sml\\intermediate\\build\\win64\\unrealeditor\\inc\\sml\\uht\\gameworldmodule.generated.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\unrealeditor\\inc\\radarsseeall\\uht\\radarsseeallgameworldmodule.generated.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\x64\\unrealeditor\\development\\radarsseeall\\permoduleinline.gen.cpp",
+            "c:\\program files\\unreal engine - css\\engine\\source\\runtime\\core\\public\\hal\\permoduleinline.inl"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

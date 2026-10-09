@@ -1,0 +1,14 @@
+/NOLOGO
+/errorReport:prompt
+/MACHINE:x64
+/SUBSYSTEM:WINDOWS
+/DEF
+/NAME:"UnrealEditor-RadarsSeeAll.dll"
+/IGNORE:4221
+/NODEFAULTLIB
+"C:/Users/brian/Downloads/SatisfactoryModLoader/Intermediate/Build/Win64/x64/FactoryEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.obj"
+"C:/Users/brian/Downloads/SatisfactoryModLoader/Mods/Radars See All/Intermediate/Build/Win64/x64/UnrealEditor/Development/RadarsSeeAll/Module.RadarsSeeAll.cpp.obj"
+"C:/Users/brian/Downloads/SatisfactoryModLoader/Mods/Radars See All/Intermediate/Build/Win64/x64/UnrealEditor/Development/RadarsSeeAll/RadarsSeeAllGameWorldModule.cpp.obj"
+"C:/Users/brian/Downloads/SatisfactoryModLoader/Mods/Radars See All/Intermediate/Build/Win64/x64/UnrealEditor/Development/RadarsSeeAll/RadarsSeeAllModule.cpp.obj"
+"C:/Users/brian/Downloads/SatisfactoryModLoader/Mods/Radars See All/Intermediate/Build/Win64/x64/UnrealEditor/Development/RadarsSeeAll/Default.rc2.res"
+/OUT:"C:/Users/brian/Downloads/SatisfactoryModLoader/Mods/Radars See All/Intermediate/Build/Win64/x64/UnrealEditor/Development/RadarsSeeAll/UnrealEditor-RadarsSeeAll.lib"

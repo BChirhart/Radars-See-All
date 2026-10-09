@@ -1,0 +1,7 @@
+{
+	"RootModule": {
+		"GameWorldModules": [
+			"/Script/RadarsSeeAll.RadarsSeeAllGameWorldModule"
+		]
+	}
+}

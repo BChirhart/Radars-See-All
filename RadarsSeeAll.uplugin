@@ -1,0 +1,33 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.5",
+	"SemVersion": "1.0.5",
+	"GameVersion": ">=491125",
+	"FriendlyName": "Radars See All",
+	"Description": "Allows Radar Towers to detect Mercer Spheres, Somersloops, Crash Sites.",
+	"Category": "Modding",
+	"CreatedBy": "BChirhart",
+	"CreatedByURL": "https://github.com/BChirhart/",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "https://ficsit.app/",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": true,
+	"Modules": [
+		{
+			"Name": "RadarsSeeAll",
+			"Type": "Runtime",
+			"LoadingPhase": "PostDefault"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "SML",
+			"Enabled": true,
+			"SemVersion": "^3.8.0"
+		}
+	]
+}

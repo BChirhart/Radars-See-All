@@ -1,0 +1,12 @@
+{
+	"RemapUnityFiles": 
+	{
+		"Module.RadarsSeeAll.cpp.obj": [
+			"RadarsSeeAll.init.gen.cpp.obj",
+			"RadarsSeeAllGameWorldModule.gen.cpp.obj",
+			"PerModuleInline.gen.cpp.obj",
+			"RadarsSeeAllGameWorldModule.cpp.obj",
+			"RadarsSeeAllModule.cpp.obj"
+		]
+	}
+}

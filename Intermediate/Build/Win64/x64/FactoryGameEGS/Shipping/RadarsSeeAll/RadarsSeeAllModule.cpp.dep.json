@@ -1,0 +1,14 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\source\\radarsseeall\\private\\radarsseeallmodule.cpp",
+        "ProvidedModule": "",
+        "PCH": "c:\\users\\brian\\downloads\\satisfactorymodloader\\intermediate\\build\\win64\\x64\\factorygameegs\\shipping\\engine\\sharedpch.engine.cpp20.h.pch",
+        "Includes": [
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\intermediate\\build\\win64\\x64\\factorygameegs\\shipping\\radarsseeall\\definitions.radarsseeall.h",
+            "c:\\users\\brian\\downloads\\satisfactorymodloader\\mods\\radars see all\\source\\radarsseeall\\public\\radarsseeallmodule.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

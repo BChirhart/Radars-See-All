@@ -1,0 +1,7 @@
+{
+	"BuildId": "SML",
+	"Modules": 
+	{
+		"RadarsSeeAll": "FactoryGameSteam-RadarsSeeAll-Win64-Shipping.dll"
+	}
+}
