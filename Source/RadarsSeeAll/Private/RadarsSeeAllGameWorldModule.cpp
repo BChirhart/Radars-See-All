@@ -32,6 +32,36 @@ void URadarsSeeAllGameWorldModule::DispatchLifecycleEvent(ELifecyclePhase Phase)
 	}
 }
 
+#include "Configuration/ConfigManager.h"
+#include "Configuration/Properties/ConfigPropertyBool.h"
+#include "Configuration/Properties/ConfigPropertySection.h"
+#include "RadarsSeeAllConfig.h"
+#include "HAL/IConsoleManager.h"
+
+static TAutoConsoleVariable<int32> CVarRadarsShowSpheres(
+	TEXT("Radars.ShowSpheres"),
+	0,
+	TEXT("Show Mercer Spheres on the compass. 0: Off, 1: On"),
+	ECVF_Default);
+
+static TAutoConsoleVariable<int32> CVarRadarsShowSloops(
+	TEXT("Radars.ShowSloops"),
+	0,
+	TEXT("Show Somersloops on the compass. 0: Off, 1: On"),
+	ECVF_Default);
+
+static TAutoConsoleVariable<int32> CVarRadarsShowCrashSites(
+	TEXT("Radars.ShowCrashSites"),
+	0,
+	TEXT("Show Crash Sites on the compass. 0: Off, 1: On"),
+	ECVF_Default);
+
+TAutoConsoleVariable<float> CVarRadarsCompassRange(
+	TEXT("Radars.CompassRange"),
+	0.0f,
+	TEXT("Maximum distance in meters to show markers on the compass. 0 means infinite range."),
+	ECVF_Default);
+
 void URadarsSeeAllGameWorldModule::ScanCollectibles()
 {
 	if (!GetWorld()) return;
@@ -40,6 +70,10 @@ void URadarsSeeAllGameWorldModule::ScanCollectibles()
 	AFGScannableSubsystem* ScannableSubsystem = AFGScannableSubsystem::Get(GetWorld());
 
 	if (!RepManager || !ScannableSubsystem) return;
+
+	bool bShowSpheres = CVarRadarsShowSpheres.GetValueOnGameThread() != 0;
+	bool bShowSloops = CVarRadarsShowSloops.GetValueOnGameThread() != 0;
+	bool bShowCrashSites = CVarRadarsShowCrashSites.GetValueOnGameThread() != 0;
 
 	TArray<FVector> RadarLocations;
 	TArray<float> RadarRadiuses;
@@ -125,8 +159,8 @@ void URadarsSeeAllGameWorldModule::ScanCollectibles()
 
 		FString ClassName = Pickup.ActorClass ? Pickup.ActorClass->GetName() : TEXT("None");
 
-		bool bIsSloop = ClassName.Contains(TEXT("WAT1"), ESearchCase::IgnoreCase);
-		bool bIsSphere = ClassName.Contains(TEXT("WAT2"), ESearchCase::IgnoreCase);
+		bool bIsSloop = ClassName.Contains(TEXT("WAT1"), ESearchCase::IgnoreCase) || ClassName.Contains(TEXT("Somersloop"), ESearchCase::IgnoreCase);
+		bool bIsSphere = ClassName.Contains(TEXT("WAT2"), ESearchCase::IgnoreCase) || ClassName.Contains(TEXT("MercerSphere"), ESearchCase::IgnoreCase);
 
 		if (!bIsSphere && !bIsSloop)
 		{
@@ -157,12 +191,13 @@ void URadarsSeeAllGameWorldModule::ScanCollectibles()
 						0.0f,
 						false,
 						true,
-						ERepresentationType::RT_Default,
+						ERepresentationType::RT_MapMarker,
 						URadarsSeeAllRepresentation::StaticClass()
 					);
 					if (URadarsSeeAllRepresentation* CustomRep = Cast<URadarsSeeAllRepresentation>(Rep))
 					{
-						CustomRep->InitRepresentation(CompassMat, IconTex, PinColor, bIsSphere ? FText::FromString(TEXT("Mercer Sphere")) : FText::FromString(TEXT("Somersloop")));
+						bool bShowInCompass = bIsSphere ? bShowSpheres : bShowSloops;
+						CustomRep->InitRepresentation(CompassMat, IconTex, PinColor, bIsSphere ? FText::FromString(TEXT("Mercer Sphere")) : FText::FromString(TEXT("Somersloop")), bShowInCompass);
 						ActiveRepresentations.Add(Pickup.ActorGuid, CustomRep);
 						MarkersCreated++;
 					}
@@ -219,12 +254,12 @@ void URadarsSeeAllGameWorldModule::ScanCollectibles()
 						0.0f,
 						false,
 						true,
-						ERepresentationType::RT_Default,
+						ERepresentationType::RT_MapMarker,
 						URadarsSeeAllRepresentation::StaticClass()
 					);
 					if (URadarsSeeAllRepresentation* CustomRep = Cast<URadarsSeeAllRepresentation>(Rep))
 					{
-						CustomRep->InitRepresentation(CompassMat, IconTex, PinColor, FText::FromString(TEXT("Crash Site (Hard Drive)")));
+						CustomRep->InitRepresentation(CompassMat, IconTex, PinColor, FText::FromString(TEXT("Crash Site (Hard Drive)")), bShowCrashSites);
 						ActiveRepresentations.Add(Pod.ActorGuid, CustomRep);
 						MarkersCreated++;
 					}
@@ -239,7 +274,7 @@ void URadarsSeeAllGameWorldModule::ScanCollectibles()
 		}
 	}
 
-	// Clean up markers that were harvested or are no longer in range
+	// Clean up markers that were harvested or are no longer in range, and update settings for surviving ones
 	for (auto It = ActiveRepresentations.CreateIterator(); It; ++It)
 	{
 		if (!ItemsInRange.Contains(It.Key()))
@@ -249,6 +284,17 @@ void URadarsSeeAllGameWorldModule::ScanCollectibles()
 				RepManager->RemoveRepresentation(It.Value());
 			}
 			It.RemoveCurrent();
+		}
+		else if (URadarsSeeAllRepresentation* CustomRep = Cast<URadarsSeeAllRepresentation>(It.Value()))
+		{
+			// Update the compass visibility on existing markers in case the user just changed a CVar
+			FText NameText = CustomRep->GetRepresentationText();
+			if (NameText.ToString().Contains(TEXT("Sphere"))) CustomRep->SetShouldShowInCompass(bShowSpheres);
+			else if (NameText.ToString().Contains(TEXT("Sloop"))) CustomRep->SetShouldShowInCompass(bShowSloops);
+			else if (NameText.ToString().Contains(TEXT("Hard Drive"))) CustomRep->SetShouldShowInCompass(bShowCrashSites);
+
+			// Force the UI to refresh every 2 seconds so the distance range limiter updates as the player walks
+			RepManager->UpdateRepresentation(CustomRep);
 		}
 	}
 
