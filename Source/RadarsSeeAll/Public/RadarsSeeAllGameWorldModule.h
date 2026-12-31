@@ -1,3 +1,4 @@
+#pragma once
 #include "CoreMinimal.h"
 #include "Module/GameWorldModule.h"
 #include "FGActorRepresentation.h"
